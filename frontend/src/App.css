@@ -1,0 +1,368 @@
+/* =========================
+   Base
+========================= */
+:root{
+  --bg: #0f1218;
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --text: #111827;
+  --border: #e5e7eb;
+  --navy: #1f2c4f;     /* institucional */
+  --navy-2: #24335a;
+  --accent: #cf1e1e;   /* rojo para títulos/feedback si querés */
+  --ok: #0a7a2f;
+  --shadow: 0 12px 30px rgba(0,0,0,.18);
+  --radius: 14px;
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  height: 100%;
+}
+
+body{
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(1200px 700px at 20% 10%, rgba(31,44,79,.35), transparent 60%),
+              radial-gradient(900px 600px at 80% 30%, rgba(207,30,30,.10), transparent 60%),
+              var(--bg);
+  color: #e5e7eb;
+}
+
+/* =========================
+   Layout
+========================= */
+.container{
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 28px 18px 60px;
+}
+
+.topNav{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.topNav h1{
+  margin: 0;
+  font-size: 36px;
+  letter-spacing: -0.02em;
+  color: #e5e7eb;
+}
+
+@media (max-width: 640px){
+  .topNav{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .topNav h1{
+    font-size: 28px;
+  }
+}
+
+/* =========================
+   Feedback
+========================= */
+.error{
+  margin: 10px 0 0;
+  color: #ffb4b4;
+  background: rgba(207,30,30,.12);
+  border: 1px solid rgba(207,30,30,.35);
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.ok{
+  margin: 10px 0 0;
+  color: #bbf7d0;
+  background: rgba(10,122,47,.12);
+  border: 1px solid rgba(10,122,47,.35);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.muted{
+  color: rgba(229,231,235,.75);
+  font-size: 13px;
+}
+
+/* =========================
+   Buttons
+========================= */
+/* =========================
+   BOTONES PROLIJOS
+========================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+  border-radius: 12px;
+
+  font-weight: 600;
+  font-size: 14px;
+
+  border: 1px solid transparent;
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+/* PRIMARY (principal) */
+.btnPrimary {
+  background: #1f2c4f;
+  color: #ffffff;
+  border: 1px solid #1f2c4f;
+}
+
+.btnPrimary:hover {
+  background: #24335a;
+  border-color: #24335a;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+}
+
+.btnPrimary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* GHOST (secundario limpio) */
+.btnGhost {
+  background: transparent;
+  color: #1f2c4f;
+  border: 1px solid #d1d5db;
+}
+
+.btnGhost:hover {
+  background: #f3f4f6;
+  border-color: #cbd5e1;
+}
+
+/* OUTLINE oscuro (para fondo oscuro) */
+.btnOutlineDark {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+.btnOutlineDark:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.4);
+}
+
+/* DESHABILITADO */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* FOCUS accesible */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(31,44,79,0.25);
+}
+/* =========================
+   Cards / Grid
+========================= */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+@media (max-width: 900px){
+  .grid{ grid-template-columns: 1fr; }
+}
+
+.card{
+  background: rgba(255,255,255,.92);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,.20);
+  border-radius: var(--radius);
+  padding: 18px 18px 16px;
+  box-shadow: 0 10px 22px rgba(0,0,0,.18);
+}
+
+.card h2{
+  margin: 0 0 8px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.card p{
+  margin: 6px 0;
+  color: #374151;
+}
+
+.card b{
+  color: #111827;
+}
+
+.cardActions{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* =========================
+   Modal
+========================= */
+.modalOverlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.70);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 50;
+}
+
+.modal{
+  width: min(820px, 96vw);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* Header institucional dentro del modal */
+.modalHeader{
+  padding: 18px 20px;
+  background: linear-gradient(180deg, rgba(31,44,79,.10), rgba(31,44,79,.04));
+  border-bottom: 1px solid var(--border);
+}
+
+.modalHeader h3{
+  margin: 0;
+  font-size: 20px;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.modalSub{
+  margin: 8px 0 0;
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.modalBody{
+  padding: 18px 20px 20px;
+}
+
+/* =========================
+   Form estilo "Forms"
+========================= */
+.formVertical{
+  display: grid;
+  gap: 14px;
+}
+
+.field label{
+  display: block;
+  font-weight: 650;
+  color: #111827;
+  margin: 0 0 6px;
+}
+
+.field input,
+.field select{
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #111827;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.field input::placeholder{
+  color: #9ca3af;
+}
+
+.field input:focus,
+.field select:focus{
+  border-color: rgba(31,44,79,.55);
+  box-shadow: 0 0 0 4px rgba(31,44,79,.12);
+}
+
+.field input:disabled,
+.field select:disabled{
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.field .muted{
+  color: #6b7280;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* Localidad: que el segundo select no se vea chiquito */
+.field select{
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #6b7280 50%),
+    linear-gradient(135deg, #6b7280 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% - 3px),
+    calc(100% - 12px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 34px;
+}
+
+.modalActions{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.modalActions .btn{
+  min-width: 190px;
+}
+
+@media (max-width: 520px){
+  .modalActions .btn{
+    width: 100%;
+    min-width: auto;
+  }
+}
+
+/* =========================
+   Admin list (si lo usás)
+========================= */
+.lista{
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.listaItem{
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #f9fafb;
+  color: #111827;
+}
